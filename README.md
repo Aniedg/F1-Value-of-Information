@@ -42,4 +42,4 @@ These commands rebuild the manuscript from saved results without downloading rac
 
 The [data-analysis brief](portfolio/F1-DATA-ANALYSIS-BRIEF-V2.md) explains the project, suggested resume wording, a five-minute walkthrough and interview preparation. It distinguishes your demonstrated work from claims the study cannot support. Earlier standalone demos remain in `results/`; their version-specific numbers have not been silently rewritten to match the new paper.
 
-The source package omits raw third-party timing caches and credentials. A public repository, permanent archive and final authorship declarations have not been created.
+The source package omits raw third-party timing caches and credentials. This repository is public. A permanent archive and final authorship declarations have not been created.
