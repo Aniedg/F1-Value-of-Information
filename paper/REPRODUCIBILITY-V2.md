@@ -1,6 +1,12 @@
-# Reproducing manuscript version 2
+# Reproducing the Formula One pit-stop study
 
-## Read and inspect
+## Current reading copy
+
+The [2 November 2026 manuscript](Anirudh-Daga-F1-Pit-Stop-Strategy.pdf) is a 21-page LaTeX PDF supplied by the author. The archived experiments support its numerical results. The September build scripts target the earlier 19-page PDF and Word manuscript. They do not typeset the November revision.
+
+From the repository root, verify the reading copy with `shasum -a 256 paper/Anirudh-Daga-F1-Pit-Stop-Strategy.pdf`. Expected SHA-256 is `c13ea9dd5af3b131b267dc765924e3b81832448031e141f5c23dda76e1ca1371`.
+
+## September 2026 build
 
 The main outputs are `output/pdf/value-of-information-f1-paper-v2.pdf`, `output/docx/value-of-information-f1-paper-v2.docx` and `paper/manuscript-v2.md`. The numerical and empirical claims are traceable to the JSON records below. This is a completed model-based mechanism study with a negative historical forecasting result; submission and acceptance are not claimed.
 
@@ -19,7 +25,19 @@ The main outputs are `output/pdf/value-of-information-f1-paper-v2.pdf`, `output/
 
 ## Rebuild the paper without downloads
 
-Use Python 3.13 with `requirements-research.txt` and `paper/requirements-publication.txt`. The tested research environment and frozen versions are retained in prior manifests. Run the commands in the main README. `verify_v2.py` checks source hashes, numeric identities, reported counts and protocol consistency from archived outputs. It does not substitute for running the test suite or for checking the physical model.
+Use Python 3.13 with `requirements-research.txt` and `paper/requirements-publication.txt`. The tested research environment and frozen versions are retained in prior manifests. Run the checks in the [README](../README.md) before rebuilding. In a separate working copy, run
+
+```sh
+python paper/prepare_v2.py
+python paper/assemble_v2.py
+python paper/build_pdf_v2.py
+python paper/docx_payload.py
+python paper/build_docx_v2.py
+```
+
+Rebuilt documents can differ in their binary metadata. Compare the original release hashes before regeneration.
+
+ `verify_v2.py` checks source hashes, numeric identities, reported counts and protocol consistency from archived outputs. It does not substitute for running the test suite or for checking the physical model.
 
 The Word builder uses `python-docx`; the body and tables are editable, while display equations are images generated from the retained mathematical source. The PDF builder uses ReportLab and Matplotlib. The convenience HTML is generated during the build and references intermediate equation images; it is not a standalone web publication.
 
@@ -40,9 +58,3 @@ The replay model was frozen before the three reserved events were loaded. Event 
 Strict ingestion commands use `pitvoi.strict_ingestion` with `research/selection-replay-EVENT.json`. They require network access. The raw and audited input hashes are recorded in each event manifest. Original raw timing caches are not distributed in the source archive. Recomputing the inference also requires the eleven original development input snapshots because the frozen evaluator checks those hashes. If upstream records have changed, preserve both snapshots and report the difference; do not disable hash checks to make a changed dataset look like the original experiment.
 
 `PYTHONPATH=src python -m pitvoi.historical_decisions evaluate` reconstructs the forecast/decision output when the original matching inputs are present. `PYTHONPATH=src python paper/history_policy_audit.py` recomputes its separate conditional simulation check after preserving the old audit file. The per-target predictions in the release support independent recomputation of the reported forecast metrics even without retrieving raw feeds.
-
-## What is complete and what is outside the claim
-
-The local paper, calculations, held-out conditional replay, recovery study, sensitivity results and source package are complete. The historical result is unfavourable for the simple observation model and is retained as a result, not hidden as unfinished work. The study does not identify physical tyre truth, demonstrate causal race savings, reproduce live timing availability or provide a team-ready strategy engine. Those are stronger future research claims, not prerequisites for reporting this bounded study honestly.
-
-A submission still needs author-approved identity, contribution, funding, conflict, ethics and data-availability declarations, a venue decision and an actual submission action. The manuscript uses a 200-word abstract and author-date references, but a journal decides scope, novelty and acceptance. Independent expert review is advisable and has not been represented as completed.

@@ -4,11 +4,11 @@
   "scope": "Completed local research manuscript and evidence; no public publication or acceptance claimed",
   "omitted": "Raw and processed vendor input snapshots, caches, environments, temporary renders; see reproduction guide",
   "files": {
-    "README.md": "884b65eea5cc0a46abbf4566a4b15ea6be84ea45aaf1ee7c985a9a91e88a648f",
+    "README.md": "11c972cad68d0ab393c217e345040f6a63d8faf00f6f3caeddc57d97a99926b0",
     "output/docx/value-of-information-f1-paper-v2.docx": "fcdb4cf13b136b0434f8c0b4196fb2e6f183c5aa61206ee34ea4aa8764e5b4c6",
     "output/pdf/value-of-information-f1-paper-v2.pdf": "9eb41a080573d51301164094da5474f2ca9ee332c5f87335770701da319065f9",
     "paper/REPRODUCIBILITY-EXPANDED.md": "c806abd303080751b0e368d4da7c56004ee310e302f0076f45d13da08b74c81c",
-    "paper/REPRODUCIBILITY-V2.md": "2047d8143a952a7733f55d9884be38be28c85c53bf5a99f9a9b3ba41f3086b9a",
+    "paper/REPRODUCIBILITY-V2.md": "65d11422f160f6fd816b2239de865dcef21be8c5d8dcfc960d3d16e4d1f7a8cd",
     "paper/REPRODUCIBILITY.md": "2094227df82326253da0999381e138d8e7aeea8b13d23521aa0f088a6fb6a869",
     "paper/appendix-v2.md": "da3b6f4a1dfdd0bc603db5e874c4b3a5aab51719fb10d3de3eec7a595c73dc31",
     "paper/assemble.py": "78f3646fbf572b48c6e1a88782e263b853cbc978360bbc2bd32303cdd0386376",
@@ -58,7 +58,7 @@
     "paper/verify_expanded.py": "8354f9b5670d935e815618ef02641ac14a98b3681c06cfa21f16655faa0b5028",
     "paper/verify_release.py": "3bb1cb532bed4a2e2d98f6ba6af8c243563ccb718f3ce3c756023f06b3657471",
     "paper/verify_v2.py": "2600cac40cbb442148212bd255c3677845a6f7dfa52345c7826357c80a3f8655",
-    "portfolio/F1-DATA-ANALYSIS-BRIEF-V2.md": "2593021d47677e75c732088a25c85e47bcb91975c7de993ca6fb2684f82d68fd",
+    "portfolio/F1-DATA-ANALYSIS-BRIEF-V2.md": "a9109fa3b02295bf5eea61a1130a7c5e7154111fb06b6dcc1802c3abfeab5990",
     "portfolio/F1-DATA-ANALYSIS-BRIEF.md": "44efa5b10576021e1a977ead4c1bd8cb72202bc28da7ea5785037ca1dafbb38b",
     "pyproject.toml": "5654c7b0f4018ca8f3b73588c1c92d1006bbc51cc3419a3838547694e4198f40",
     "requirements-research.txt": "3fca94bc4df9ab138569856429a3b2697df81ac8d0ca9174bbb2219ec4b8e575",
@@ -206,6 +206,8 @@
     "tests/test_replacement.py": "18c137b7c65d8808719c3b671c7fe983c6fb7f19a2878bd691c904882b2e5ddb",
     "tests/test_robust.py": "45843dcf5c711c859476ad5a424670aa64b000195141a95f1f5551e63554ffd3",
     "tests/test_segmented.py": "13d9ac63b70dd7508cf758a2ba3d1a46906bccb575fb0f8d4f88bbe9cf90edf7",
-    "tests/test_waiting_condition.py": "42a3db0f7b447605f0e6b0eae27d271cc0e725016f062fc21dd0052256aed924"
-  }
+    "tests/test_waiting_condition.py": "42a3db0f7b447605f0e6b0eae27d271cc0e725016f062fc21dd0052256aed924",
+    "paper/Anirudh-Daga-F1-Pit-Stop-Strategy.pdf": "c13ea9dd5af3b131b267dc765924e3b81832448031e141f5c23dda76e1ca1371"
+  },
+  "reading_copy": "2026-11-02. Documentation and reading copy updated separately from the September computational release."
 }

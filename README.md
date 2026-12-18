@@ -1,45 +1,48 @@
-# The value of information in Formula One pit strategy
+# The value of information in Formula One pit-stop strategy
 
-A completed research manuscript and reproducible data-analysis project investigating when an additional lap of information can justify delaying a pit stop.
+**Anirudh Daga** · Computer Engineering, National University of Singapore  
+Independent research manuscript · 2 November 2026 · 21 pages
 
-Start with the [version 2 PDF](output/pdf/value-of-information-f1-paper-v2.pdf), [editable Word manuscript](output/docx/value-of-information-f1-paper-v2.docx), and [reproduction guide](paper/REPRODUCIBILITY-V2.md). The manuscript is a model-based study with a held-out conditional historical replay. It has not been submitted or accepted for publication.
+[Read the paper](paper/Anirudh-Daga-F1-Pit-Stop-Strategy.pdf) · [Reproduce the analysis](paper/REPRODUCIBILITY-V2.md) · [Inspect the results](results/)
 
-## Research result
+Should a driver stay out for one more lap to learn how quickly the tyres are wearing? Waiting costs time. It can also reveal whether a slow lap was noise or the start of a steeper decline.
 
-Within the declared stopping model, waiting is optimal when the expected continuation benefit of learning exceeds the frozen planner's cost disadvantage of waiting. An unknown baseline can obscure the information; independent replacement uncertainty with the same mean does not change risk-neutral decisions. Correct-model gains can disappear or reverse under misspecification.
+I used a finite-horizon Bayesian stopping model to put those two effects on the same scale. Both strategies update their beliefs after observing a lap. Only the adaptive strategy accounts for what it might learn **before** choosing whether to wait.
 
-The corrected 2,187-state study changes initial decisions in 319 states and estimates an equal-state mean simulated benefit of 0.376543 seconds. The full grid uses analytic integration across policy boundaries. Twenty-four refined cases agree with new paired simulations; these comparisons are conditional on the model.
+## What changed in simulation?
 
-The separately frozen Great Britain, Hungary and Belgium 2024 replay contains 2,173 forecasts and 526 late-race decision states. Eleven initial decisions differ, but the observation model is worse than the last-lap baseline on MAE in every event. Recommendations are sensitive to nuisance assumptions. The project does not demonstrate real-race time savings.
+Across [2,187 simulated decision states](results/segmented-study.json), anticipating future observations changed the first decision **319 times (14.6%)**. In every disagreement, the adaptive strategy waited when the comparator would have stopped.
 
-## What an evaluator can inspect
+The estimated gain averaged **0.377 seconds** with equal weight per state. The median was zero. Learning mattered most when the two choices were already close and the next lap could distinguish tyre wear from underlying pace.
 
-- Bayesian posterior updates and finite-horizon stopping decisions.
-- An independent integration method addressing discontinuous deployed-policy values.
-- Frozen protocols, source hashes, retained failed experiments and ingestion corrections.
-- Chronological forecast scoring and tests against using future observations.
-- A matched-information comparator, oracle bounds and paired Monte Carlo checks.
-- Historical model failure, sensitivity analysis and synthetic parameter recovery.
-- Fifty-nine tests and machine-readable results behind the manuscript.
+## What happened on historical data?
 
-## Reproduce
+I replayed three held-out 2024 Grands Prix using only the observations available in each race prefix. The benchmark simply predicts that the next lap will take as long as the previous one.
 
-Install `requirements-research.txt` and `paper/requirements-publication.txt` in a Python 3.13 environment. From this directory:
+| Grand Prix | Forecasts | Model MAE (s) | Last-lap MAE (s) | Decisions | Changed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Great Britain | 542 | 1.423 | 1.119 | 134 | 0 |
+| Hungary | 1,056 | 0.560 | 0.412 | 199 | 10 |
+| Belgium | 575 | 0.445 | 0.314 | 193 | 1 |
+
+Lower mean absolute error (MAE) is better. The last-lap benchmark won at all three events. Only **11 of 526** initial recommendations changed, and the results were sensitive to assumptions about pace and pit loss. The replay cannot establish how much time a driver would have saved with an alternative strategy.
+
+[Historical predictions and decisions](results/historical-decisions.json) · [Numerical checks](results/history-policy-audit.json) · [Synthetic recovery study](results/recovery-study.json)
+
+## Run the checks
+
+Use Python 3.13 in a fresh virtual environment. From the repository root on macOS or Linux, run
 
 ```sh
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-research.txt -r paper/requirements-publication.txt
 PYTHONPATH=src python -m unittest discover -s tests
 python paper/verify_v2.py
-python paper/prepare_v2.py
-python paper/assemble_v2.py
-python paper/build_pdf_v2.py
-python paper/docx_payload.py
-python paper/build_docx_v2.py
 ```
 
-These commands rebuild the manuscript from saved results without downloading race data. The guide explains recomputing experiments and the limits of reproducing vendor-corrected historical inputs. Display equations in Word are high-resolution images; their editable mathematical source is retained in Markdown. Body text and tables are editable.
+The checks use archived results. Rebuilding the historical inputs separately requires external timing data. Vendor revisions can change those inputs.
 
-## Portfolio
+## Manuscript versions
 
-The [data-analysis brief](portfolio/F1-DATA-ANALYSIS-BRIEF-V2.md) explains the project, suggested resume wording, a five-minute walkthrough and interview preparation. It distinguishes your demonstrated work from claims the study cannot support. Earlier standalone demos remain in `results/`; their version-specific numbers have not been silently rewritten to match the new paper.
-
-The source package omits raw third-party timing caches and credentials. This repository is public. A permanent archive and final authorship declarations have not been created.
+The [November PDF](paper/Anirudh-Daga-F1-Pit-Stop-Strategy.pdf) is the current reading copy. Its LaTeX source was not supplied with the revision. The [September manuscript](paper/manuscript-v2.md), [PDF](output/pdf/value-of-information-f1-paper-v2.pdf) and [Word file](output/docx/value-of-information-f1-paper-v2.docx) document the earlier v2 build. The [guide](paper/REPRODUCIBILITY-V2.md) explains which files the scripts regenerate and how to verify the November copy.
